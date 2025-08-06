@@ -1,18 +1,16 @@
 from src.mcp.server import MCPServer
 from src.tool import Terminate
-from src.tool.sentiment import SentimentTool
-from src.tool.web_search import WebSearch
+from src.tool.risk_control import RiskControlTool
 
 
-class SentimentServer(MCPServer):
-    def __init__(self, name: str = "SentimentServer"):
+class RiskControlServer(MCPServer):
+    def __init__(self, name: str = "RiskControlServer"):
         super().__init__(name)
 
     def _initialize_standard_tools(self) -> None:
         self.tools.update(
             {
-                "sentiment_tool": SentimentTool(),
-                "web_search": WebSearch(),
+                "risk_control_tool": RiskControlTool(),
                 "terminate": Terminate(),
             }
         )
